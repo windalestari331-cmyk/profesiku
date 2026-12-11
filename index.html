@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cita-Citaku Setinggi Langit - Media Pembelajaran TK B</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigasi Atas (Muncul setelah tombol MULAI ditekan) -->
+  <header id="top-bar" class="hidden">
+    <button id="btn-home" class="nav-btn btn-yellow" onclick="goHome()">🏠 Menu</button>
+    <div class="score-badge">
+      <span>⭐ <strong id="total-stars">0</strong></span>
+    </div>
+    <button id="btn-sound" class="nav-btn btn-blue" onclick="toggleSound()">🔊 Suara: ON</button>
+  </header>
+
+  <!-- 1. HALAMAN PEMBUKA -->
+  <section id="screen-welcome" class="screen active">
+    <div class="cloud cloud-1">☁️</div>
+    <div class="cloud cloud-2">☁️</div>
+    <div class="welcome-card">
+      <div class="hero-icons">
+        <span class="float-anim">👩‍🏫</span>
+        <span class="float-anim delay-1">👨‍⚕️</span>
+        <span class="float-anim delay-2">👩‍🚀</span>
+        <span class="float-anim delay-3">👨‍🚒</span>
+        <span class="float-anim delay-4">👩‍✈️</span>
+      </div>
+      <h1 class="main-title">CITA-CITAKU<br><span>SETINGGI LANGIT</span></h1>
+      <p class="subtitle">Media Belajar & Bermain Anak TK Kelompok B</p>
+      
+      <div class="student-input-box">
+        <label for="student-name">Nama / Panggilan Anak (Opsional):</label>
+        <input type="text" id="student-name" placeholder="Contoh: Budi / Kelompok B1">
+      </div>
+
+      <button class="btn-start" onclick="startApp()">🚀 MULAI BERMAIN</button>
+    </div>
+  </section>
+
+  <!-- 2. MENU UTAMA -->
+  <section id="screen-menu" class="screen">
+    <h2 class="section-title">Mau Belajar Apa Hari Ini?</h2>
+    <div class="menu-grid">
+      <button class="menu-card card-blue" onclick="openSection('screen-profesi')">
+        <div class="menu-icon">🎒</div>
+        <h3>Ayo Mengenal Profesi</h3>
+        <p>Kenali 10 pekerjaan hebat!</p>
+      </button>
+
+      <button class="menu-card card-green" onclick="openGameSelect()">
+        <div class="menu-icon">🎮</div>
+        <h3>Ayo Bermain</h3>
+        <p>Cocokkan gambar & alat kerja</p>
+      </button>
+
+      <button class="menu-card card-orange" onclick="startTebakProfesi()">
+        <div class="menu-icon">🕵️</div>
+        <h3>Ayo Tebak Profesi</h3>
+        <p>Dengarkan petunjuk & tebak!</p>
+      </button>
+
+      <button class="menu-card card-purple" onclick="openSection('screen-cita')">
+        <div class="menu-icon">🌟</div>
+        <h3>Ayo Berpetualang</h3>
+        <p>Pilih cita-cita impianmu!</p>
+      </button>
+
+      <button class="menu-card card-pink" onclick="startQuiz()">
+        <div class="menu-icon">🏆</div>
+        <h3>Kuis Cita-Citaku</h3>
+        <p>10 soal seru berhadiah bintang</p>
+      </button>
+
+      <button class="menu-card card-teal" onclick="openSection('screen-tentang')">
+        <div class="menu-icon">👩‍🏫</div>
+        <h3>Tentang & Evaluasi Guru</h3>
+        <p>Panduan & laporan hasil belajar</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- 3. MATERI MENGENAL PROFESI -->
+  <section id="screen-profesi" class="screen">
+    <h2 class="section-title">Ayo Mengenal 10 Profesi Hebat!</h2>
+    <p class="instruction-text">Ketuk gambar profesi untuk mendengarkan ceritanya!</p>
+    <div id="profesi-grid" class="profesi-grid"></div>
+  </section>
+
+  <!-- Modal Detail Profesi -->
+  <div id="modal-profesi" class="modal hidden">
+    <div class="modal-content">
+      <button class="btn-close" onclick="closeModal()">✖</button>
+      <div id="modal-emoji" class="modal-big-icon"></div>
+      <h2 id="modal-title"></h2>
+      <div class="info-box">
+        <p><strong>🛠️ Tugasnya:</strong> <span id="modal-tugas"></span></p>
+        <p><strong>🏢 Tempat Kerja:</strong> <span id="modal-tempat"></span></p>
+        <p><strong>🧰 Alat Kerja:</strong> <span id="modal-alat"></span></p>
+      </div>
+      <button class="btn-action btn-blue" onclick="replayNarration()">🔊 Dengarkan Lagi</button>
+    </div>
+  </div>
+
+  <!-- 4. PILIHAN PERMAINAN INTERAKTIF -->
+  <section id="screen-game-select" class="screen">
+    <h2 class="section-title">Pilih Permainan Seru</h2>
+    <div class="menu-grid">
+      <button class="menu-card card-blue" onclick="startGame('cocok_nama')">
+        <div class="menu-icon">🖼️</div>
+        <h3>A. Mencocokkan Profesi</h3>
+        <p>Pasangkan gambar dengan namanya</p>
+      </button>
+      <button class="menu-card card-green" onclick="startGame('cocok_alat')">
+        <div class="menu-icon">🩺</div>
+        <h3>B. Pasangkan Alat Kerja</h3>
+        <p>Alat apa yang mereka gunakan?</p>
+      </button>
+      <button class="menu-card card-orange" onclick="startGame('tempat_kerja')">
+        <div class="menu-icon">🏥</div>
+        <h3>C. Di Mana Mereka Bekerja?</h3>
+        <p>Pilih tempat kerja yang tepat</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- Area Bermain (Game A, B, C, dan D Tebak Profesi) -->
+  <section id="screen-gameplay" class="screen">
+    <div class="game-header">
+      <h2 id="game-title" class="section-title">Permainan</h2>
+      <span id="game-progress" class="badge-pill">Soal 1 / 5</span>
+    </div>
+    <div id="game-prompt-box" class="prompt-card">
+      <div id="game-question-visual" class="big-visual"></div>
+      <p id="game-question-text" class="question-text"></p>
+      <button class="btn-small btn-blue" onclick="speakCurrentGamePrompt()">🔊 Ulangi Suara</button>
+    </div>
+    <div id="game-options" class="options-grid"></div>
+  </section>
+
+  <!-- 5. KUIS INTERAKTIF -->
+  <section id="screen-quiz" class="screen">
+    <div class="game-header">
+      <h2 class="section-title">🏆 Kuis Cita-Citaku</h2>
+      <span id="quiz-progress" class="badge-pill">1 / 10</span>
+    </div>
+    <div class="prompt-card">
+      <p id="quiz-question" class="question-text"></p>
+      <button class="btn-small btn-blue" onclick="speakQuizQuestion()">🔊 Dengarkan Soal</button>
+    </div>
+    <div id="quiz-options" class="options-grid"></div>
+  </section>
+
+  <!-- Layar Hasil Kuis -->
+  <section id="screen-quiz-result" class="screen">
+    <div class="result-card">
+      <div class="trophy-icon">🏆</div>
+      <h2>Luar Biasa! Kuis Selesai!</h2>
+      <p id="result-student-name" class="student-label"></p>
+      <div class="score-display">
+        <p>Skor Kamu: <strong id="final-quiz-score">0</strong> / 100</p>
+        <p>Bintang Didapat: <strong id="final-quiz-stars">0</strong> ⭐</p>
+      </div>
+      <div class="result-actions">
+        <button class="btn-action btn-green" onclick="startQuiz()">🔄 Ulangi Kuis</button>
+        <button class="btn-action btn-blue" onclick="openSection('screen-cita')">🌟 Pilih Cita-Citaku</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. AKU DAN CITA-CITAKU -->
+  <section id="screen-cita" class="screen">
+    <h2 class="section-title">🌟 Aku dan Cita-Citaku</h2>
+    <p class="instruction-text">"Kalau sudah besar nanti, kamu ingin menjadi apa?"</p>
+    
+    <div id="cita-grid" class="cita-grid"></div>
+
+    <div id="cita-form-box" class="cita-form hidden">
+      <h3>Aku Ingin Menjadi: <span id="selected-cita-name" class="highlight-text"></span></h3>
+      <div class="form-group">
+        <label>1. Mengapa kamu ingin menjadi profesi tersebut? (Dibantu Ibu/Bapak Guru)</label>
+        <input type="text" id="cita-alasan" placeholder="Contoh: Karena ingin menolong orang sakit...">
+      </div>
+      <div class="form-group">
+        <label>2. Apa yang akan kamu lakukan jika menjadi profesi itu?</label>
+        <input type="text" id="cita-aksi" placeholder="Contoh: Saya akan bekerja dengan jujur dan rajin...">
+      </div>
+      <button class="btn-action btn-green" onclick="saveCitaCita()">💾 Simpan Cita-Citaku</button>
+    </div>
+  </section>
+
+  <!-- 7. TENTANG PEMBELAJARAN & HALAMAN EVALUASI GURU -->
+  <section id="screen-tentang" class="screen">
+    <h2 class="section-title">👩‍🏫 Panduan & Evaluasi Guru</h2>
+    
+    <div class="teacher-panel">
+      <div class="panel-card">
+        <h3>🎯 Capaian Pembelajaran (TK Kelompok B)</h3>
+        <p>Peserta didik memahami berbagai macam profesi dan cita-cita beserta tugas, tempat kerja, dan peralatan yang digunakan. Semua profesi diperkenalkan secara setara, positif, dan tanpa batasan gender.</p>
+        <div class="google-links">
+          <a id="link-google-docs" href="#" target="_blank" class="btn-action btn-blue">📄 Buka Panduan Guru (Google Docs)</a>
+          <a id="link-google-sheets" href="#" target="_blank" class="btn-action btn-green">📊 Lihat Hasil Belajar (Google Sheets)</a>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3>📋 Ringkasan Evaluasi Peserta Didik Saat Ini</h3>
+        <ul class="eval-list">
+          <li><strong>Nama / Kode Anak:</strong> <span id="eval-nama">-</span></li>
+          <li><strong>Profesi Sudah Dikenal:</strong> <span id="eval-dikenal">0 / 10</span></li>
+          <li><strong>Hasil Permainan (Mencocokkan & Alat):</strong> <span id="eval-game">0 Bintang</span></li>
+          <li><strong>Skor Kuis Terakhir:</strong> <span id="eval-kuis">Belum dikerjakan</span></li>
+          <li><strong>Cita-Cita Pilihan:</strong> <span id="eval-cita">-</span></li>
+          <li><strong>Alasan & Rencana Aksi:</strong> <span id="eval-alasan">-</span></li>
+        </ul>
+        <div class="sync-controls">
+          <button class="btn-action btn-purple" onclick="syncToGoogleSheets()">☁️ Kirim Data ke Google Spreadsheet</button>
+          <p id="sync-status" class="status-text">Status: Tersimpan otomatis di perangkat.</p>
+        </div>
+      </div>
+
+      <div class="panel-card config-box">
+        <h3>⚙️ Pengaturan Tautan Google (Khusus Guru)</h3>
+        <p class="small-note">Tempelkan tautan Google Docs, Google Spreadsheet, dan URL Web App Apps Script Anda di sini:</p>
+        <input type="url" id="cfg-docs" placeholder="URL Google Docs Panduan Guru">
+        <input type="url" id="cfg-sheets" placeholder="URL Google Spreadsheet Hasil Belajar">
+        <input type="url" id="cfg-script" placeholder="URL Web App Google Apps Script">
+        <button class="btn-small btn-orange" onclick="saveGoogleConfig()">💾 Simpan Pengaturan Tautan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popup Umpan Balik Jawaban -->
+  <div id="feedback-overlay" class="feedback-overlay hidden">
+    <div class="feedback-box">
+      <div id="feedback-icon" class="feedback-emoji">🎉</div>
+      <h2 id="feedback-text">Hebat! Kamu pintar!</h2>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
